@@ -61,7 +61,7 @@ resources:
 image:
   registry: docker.io
   repository: cubeapm/cubeapm
-  tag: v1.15.0
+  tag: v1.16.0
   pullPolicy: IfNotPresent
 
 configVars:
@@ -226,6 +226,15 @@ configVars:
       # -- Enforce Multi-Factor Authentication for all users
       enforce: false
     oidc:
+      cognito:
+        # -- Client ID for Sign in with Amazon Cognito.
+        # Refer https://docs.cubeapm.com/configure/single-sign-on/sign-in-with-amazon-cognito for guidance.
+        clientId: ""
+        # -- Client secret for Sign in with Amazon Cognito
+        # Alternatively, set CUBE_AUTH_OIDC_COGNITO_CLIENT_SECRET environment variable in extraEnvs section to use k8s secret.
+        clientSecret: ""
+        # -- Issuer URL for Amazon Cognito OIDC
+        issuerUrl: ""
       github:
         # -- Client ID for Sign in with GitHub.
         # Refer https://docs.cubeapm.com/configure/single-sign-on/sign-in-with-github for guidance.
@@ -390,6 +399,10 @@ configVars:
     # -- Profiles retention period. Must be at least 24h.
     retention: 168h
 
+  replay:
+    # -- Session replay retention period. Must be at least 24h.
+    retention: 168h
+
   slo:
     # -- Retention period for SLO data (slo_data and uptime_data tables).
     # Days older than this disappear from the SLO Data page. Must be at least 168h.
@@ -420,10 +433,17 @@ configVars:
     # See `values.yaml` for an example.
     configFile: {}
     # logs:
-    #   - streams: '{log.level="info"}'
-    #     retention: 48h
-    #   - streams: '{service="search",log.level="info"}'
-    #     retention: 24h
+    #   express:
+    #     - streams: '{log.level="info"}'
+    #       retention: 48h
+    #       # retentionForSearch: 24h
+    #     - streams: '{service="payment",log.level="info"}'
+    #       retention: 24h
+    #   archive:
+    #     - streams: '{env="UNSET",log.level="info"}'
+    #       retention: 480h
+    #     - streams: '{service="search",log.level="info"}'
+    #       retention: 120h
 
 # -- Environment variables to be passed to CubeAPM containers.
 # Example:
